@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entity Lock Manager - Dokumentation</title>
+    <style>
+        :root {
+            --primary-color: #03a9f4;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --error-color: #f44336;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #ddd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0288d1);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: var(--card-bg);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        section {
+            background: var(--card-bg);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: var(--text-color);
+            font-size: 1.5em;
+            margin: 30px 0 15px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status-completed {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-testing {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-planned {
+            background: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: var(--bg-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #0288d1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background: #45a049;
+        }
+        
+        .alert {
+            padding: 16px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary-color);
+            color: #01579b;
+        }
+        
+        .alert-warning {
+            background: #fff3e0;
+            border-left: 4px solid var(--warning-color);
+            color: #e65100;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success-color);
+            color: #1b5e20;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔒 Entity Lock Manager</h1>
+            <p>PIN-basierte Entitätssperre für Home Assistant</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Version 0.2.7 • Produktionsreif</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#configuration">Konfiguration</a></li>
+                <li><a href="#usage">Verwendung</a></li>
+                <li><a href="#cards">Unterstützte Karten</a></li>
+                <li><a href="#testing">Testing</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </nav>
+
+        <section id="features">
+            <h2>✨ Features</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔐 PIN-basierte Sperre</h4>
+                    <p>Sichere Entitäten mit individuellen oder Master-PINs. Verhindert unautorisierten Zugriff auf kritische Steuerungen.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>👁️ Visuelle Feedback</h4>
+                    <p>Lock-Icons erscheinen automatisch auf gesperrten Entitäten in allen Dashboard-Karten. Sofort erkennbar!</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🎯 Click-Blockierung</h4>
+                    <p>Gesperrte Entitäten können nicht bedient werden. Stattdessen erscheint ein PIN-Dialog zur Entsperrung.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>⏱️ Temporäre Freischaltung</h4>
+                    <p>Bypass-Tokens erlauben temporären Zugriff nach PIN-Eingabe. Konfigurierbare Timeout-Dauer.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🎨 Universelle Kompatibilität</h4>
+                    <p>Funktioniert mit ALLEN Standard-HA-Karten. Plugin-System für Custom Cards (Mushroom, Button-Card, etc.).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🧪 Debug & Testing</h4>
+                    <p>Integriertes Debug-Panel mit automatisierten Tests, Lock/Unlock-Buttons und Card-Handler-Analyse.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="installation">
+            <h2>📦 Installation</h2>
+            
+            <h3>Methode 1: Manuell</h3>
+            <pre><code># 1. Dateien kopieren
+cp -r custom_components/entity_lock_manager/ \
+      ~/homeassistant/config/custom_components/
+
+# 2. Home Assistant neu starten
+# Einstellungen → System → Neustart
+
+# 3. Integration hinzufügen
+# Einstellungen → Geräte & Dienste → Integration hinzufügen
+# "Entity Lock Manager" suchen</code></pre>
+
+            <h3>Methode 2: HACS (geplant)</h3>
+            <div class="alert alert-info">
+                <strong>Info:</strong> HACS-Unterstützung ist in Arbeit. Aktuell nur manuelle Installation verfügbar.
+            </div>
+
+            <h3>Anforderungen</h3>
+            <ul style="margin-left: 40px; margin-top: 20px;">
+                <li>Home Assistant >= 2024.1.0</li>
+                <li>Python >= 3.11</li>
+                <li>WebSocket API aktiviert</li>
+            </ul>
+        </section>
+
+        <section id="configuration">
+            <h2>⚙️ Konfiguration</h2>
+            
+            <h3>Schritt 1: Integration hinzufügen</h3>
+            <ol style="margin-left: 40px; margin-top: 20px;">
+                <li>Einstellungen → Geräte & Dienste</li>
+                <li>"Integration hinzufügen" klicken</li>
+                <li>"Entity Lock Manager" suchen und auswählen</li>
+                <li>Master-PIN eingeben (wird zum Sperren/Entsperren verwendet)</li>
+            </ol>
+
+            <h3>Schritt 2: Optionen konfigurieren</h3>
+            <div class="alert alert-info">
+                <strong>Tipp:</strong> Alle Einstellungen sind über die UI konfigurierbar - kein YAML nötig!
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Beschreibung</th>
+                        <th>Standard</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>master_pin</code></td>
+                        <td>Master-PIN zum Sperren/Entsperren</td>
+                        <td>Beim Setup festgelegt</td>
+                    </tr>
+                    <tr>
+                        <td><code>bypass_timeout</code></td>
+                        <td>Dauer der temporären Freischaltung (Sekunden)</td>
+                        <td>300 (5 Minuten)</td>
+                    </tr>
+                    <tr>
+                        <td><code>notification_enabled</code></td>
+                        <td>Benachrichtigungen bei fehlgeschlagenen Versuchen</td>
+                        <td>false</td>
+                    </tr>
+                    <tr>
+                        <td><code>lock_on_restart</code></td>
+                        <td>Alle Entitäten bei HA-Neustart sperren</td>
+                        <td>false</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="usage">
+            <h2>🎯 Verwendung</h2>
+            
+            <h3>Entität sperren</h3>
+            <pre><code># Via UI:
+1. Einstellungen → Geräte & Dienste → Entity Lock Manager
+2. "KONFIGURIEREN" klicken
+3. "Lock Entity Now" wählen
+4. Entität auswählen
+5. PIN eingeben
+6. Dashboard neu laden (F5)</code></pre>
+
+            <h3>Entität entsperren</h3>
+            <pre><code># Methode 1: Via UI
+1. Auf gesperrte Entität im Dashboard klicken
+2. PIN eingeben im Dialog
+3. Icon verschwindet nach erfolgreicher Eingabe
+
+# Methode 2: Via Integration
+1. Einstellungen → Geräte & Dienste → Entity Lock Manager
+2. "KONFIGURIEREN" → "Unlock Entity Now"
+3. Entität auswählen, PIN eingeben</code></pre>
+
+            <h3>Test-Modus (Debug Panel)</h3>
+            <div class="alert alert-success">
+                <strong>Neu!</strong> Debug-Panel erlaubt Sperren/Entsperren OHNE PIN-Abfrage - perfekt zum Testen!
+            </div>
+
+            <pre><code># Debug Panel öffnen:
+1. Dashboard öffnen
+2. Debug-Button klicken (🔍 unten rechts)
+3. Optionen:
+   - "Lock All" → Alle Entitäten sperren
+   - Bei jeder Karte: "Lock" / "Unlock" Buttons
+   - "Run Card Type Tests" → Automatisierte Tests</code></pre>
+        </section>
+
+        <section id="cards">
+            <h2>🎴 Unterstützte Karten</h2>
+            
+            <h3>Standard Home Assistant Karten</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kartentyp</th>
+                        <th>Status</th>
+                        <th>Handler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Entities Card</td>
+                        <td><span class="status-badge status-completed">✅ Getestet</span></td>
+                        <td>hui-entities-card</td>
+                    </tr>
+                    <tr>
+                        <td>Glance Card</td>
+                        <td><span class="status-badge status-completed">✅ Getestet</span></td>
+                        <td>hui-glance-card</td>
+                    </tr>
+                    <tr>
+                        <td>Button Card</td>
+                        <td><span class="status-badge status-completed">✅ Getestet</span></td>
+                        <td>hui-button-card</td>
+                    </tr>
+                    <tr>
+                        <td>Entity Button</td>
+                        <td><span class="status-badge status-completed">✅ Getestet</span></td>
+                        <td>hui-entity-button-card</td>
+                    </tr>
+                    <tr>
+                        <td>Tile Card</td>
+                        <td><span class="status-badge status-completed">✅ Getestet</span></td>
+                        <td>hui-tile-card</td>
+                    </tr>
+                    <tr>
+                        <td>Sensor Card</td>
+                        <td><span class="status-badge status-testing">⏳ Testing</span></td>
+                        <td>Generic Handler</td>
+                    </tr>
+                    <tr>
+                        <td>Gauge Card</td>
+                        <td><span class="status-badge status-testing">⏳ Testing</span></td>
+                        <td>Generic Handler</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Custom HACS Karten</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kartentyp</th>
+                        <th>Status</th>
+                        <th>Handler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mushroom Cards</td>
+                        <td><span class="status-badge status-testing">🚧 Implementiert</span></td>
+                        <td>mushroom-entity-card</td>
+                    </tr>
+                    <tr>
+                        <td>Button Card (custom)</td>
+                        <td><span class="status-badge status-testing">🚧 Implementiert</span></td>
+                        <td>button-card</td>
+                    </tr>
+                    <tr>
+                        <td>Mini Graph Card</td>
+                        <td><span class="status-badge status-planned">📋 Geplant</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Auto-Entities</td>
+                        <td><span class="status-badge status-planned">📋 Geplant</span></td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-info">
+                <strong>Card Handler System:</strong> Die Integration nutzt ein Plugin-basiertes System. Neue Karten können einfach hinzugefügt werden. Siehe <a href="CUSTOM_CARD_SUPPORT.md">CUSTOM_CARD_SUPPORT.md</a> für Details.
+            </div>
+        </section>
+
+        <section id="testing">
+            <h2>🧪 Testing</h2>
+            
+            <h3>Test Dashboard</h3>
+            <p>Ein komplettes Test-Dashboard ist included:</p>
+            
+            <pre><code># Test Dashboard installieren:
+1. Einstellungen → Dashboards → Dashboard hinzufügen
+2. Titel: "Entity Lock Tests"
+3. ⋮ → Im YAML-Modus bearbeiten
+4. Inhalt von test_dashboard.yaml einfügen
+5. Speichern</code></pre>
+
+            <h3>Helper-Entitäten erstellen (optional)</h3>
+            <p>Für erweiterte Tests Helper erstellen:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Helper Type</th>
+                        <th>Name</th>
+                        <th>Entity ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Toggle</td>
+                        <td>Test Light</td>
+                        <td>input_boolean.test_light</td>
+                    </tr>
+                    <tr>
+                        <td>Number</td>
+                        <td>Test Thermostat</td>
+                        <td>input_number.test_thermostat</td>
+                    </tr>
+                    <tr>
+                        <td>Toggle</td>
+                        <td>Test Switch</td>
+                        <td>input_boolean.test_switch</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Automatisierte Tests</h3>
+            <ol style="margin-left: 40px; margin-top: 20px;">
+                <li>Test-Dashboard öffnen</li>
+                <li><code>sensor.sun_next_dusk</code> sperren</li>
+                <li>Dashboard neu laden (F5)</li>
+                <li>Debug-Button klicken (🔍)</li>
+                <li>"🧪 Run Card Type Tests" klicken</li>
+                <li>Ergebnisse prüfen:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>✅ Passed - Icon sichtbar + Klick blockiert</li>
+                        <li>❌ Failed - Karte existiert, aber Fehler</li>
+                        <li>⏭️ Skipped - Karte nicht im Dashboard</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <h3>Lock Icon nicht sichtbar</h3>
+            <div class="alert alert-warning">
+                <strong>Lösungen:</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Dashboard neu laden (F5) + Hard Refresh (Ctrl+Shift+R)</li>
+                    <li>Browser-Cache leeren</li>
+                    <li>Lovelace-Ressourcen prüfen: <code>/local/entity-lock-overlay.js</code></li>
+                    <li>Debug-Panel öffnen → Handler-Type prüfen</li>
+                </ul>
+            </div>
+
+            <h3>Click wird nicht blockiert</h3>
+            <pre><code># Debug-Schritte:
+1. Debug-Panel öffnen
+2. Karte in Liste finden
+3. Handler-Type prüfen:
+   - "Generic Fallback" → Karte wird möglicherweise nicht unterstützt
+   - Issue auf GitHub melden mit Kartentyp</code></pre>
+
+            <h3>PIN-Dialog erscheint nicht</h3>
+            <ol style="margin-left: 40px; margin-top: 20px;">
+                <li>Browser-Konsole öffnen (F12)</li>
+                <li>Nach Fehlern suchen</li>
+                <li>WebSocket-Verbindung prüfen:
+                    <pre><code>// In Browser-Konsole:
+hass.connection.subscribeEvents(console.log, 'entity_lock_manager_locked');</code></pre>
+                </li>
+            </ol>
+
+            <h3>Custom Card wird nicht unterstützt</h3>
+            <div class="alert alert-info">
+                <strong>Handler fehlt?</strong> Siehe <a href="CUSTOM_CARD_SUPPORT.md">CUSTOM_CARD_SUPPORT.md</a> wie ein Handler erstellt wird. Pull Requests willkommen!
+            </div>
+        </section>
+
+        <section id="api">
+            <h2>🔌 API & Services</h2>
+            
+            <h3>Services</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Parameter</th>
+                        <th>Beschreibung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>lock_entity</code></td>
+                        <td>entity_id, pin_code</td>
+                        <td>Entität sperren</td>
+                    </tr>
+                    <tr>
+                        <td><code>unlock_entity</code></td>
+                        <td>entity_id, pin_code</td>
+                        <td>Entität entsperren</td>
+                    </tr>
+                    <tr>
+                        <td><code>check_lock_status</code></td>
+                        <td>entity_id</td>
+                        <td>Lock-Status abfragen</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>WebSocket API</h3>
+            <pre><code>// Lock Status prüfen
+{
+  "type": "entity_lock_manager/check_lock_status",
+  "entity_id": "light.bedroom"
+}
+
+// Unlock mit PIN
+{
+  "type": "entity_lock_manager/unlock_with_pin",
+  "entity_id": "light.bedroom",
+  "pin_code": "1234"
+}</code></pre>
+        </section>
+
+        <section id="roadmap">
+            <h2>🗺️ Roadmap</h2>
+            
+            <h3>Version 0.3.0 (geplant)</h3>
+            <ul style="margin-left: 40px; margin-top: 20px;">
+                <li>✅ Card Handler System (implementiert)</li>
+                <li>🚧 Mushroom Card Support (implementiert, Testing)</li>
+                <li>🚧 Button Card Support (implementiert, Testing)</li>
+                <li>📋 Mini Graph Card Support</li>
+                <li>📋 Auto-Entities Support</li>
+            </ul>
+
+            <h3>Version 0.4.0</h3>
+            <ul style="margin-left: 40px; margin-top: 20px;">
+                <li>Multi-User PIN Support</li>
+                <li>PIN-Gruppen / Kategorien</li>
+                <li>Lock History Sensor</li>
+                <li>Benachrichtigungen erweitert</li>
+            </ul>
+
+            <h3>Version 1.0.0</h3>
+            <ul style="margin-left: 40px; margin-top: 20px;">
+                <li>HACS Integration</li>
+                <li>Community Handler Repository</li>
+                <li>Backup/Restore Funktion</li>
+                <li>Mobile App Support</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>Entity Lock Manager</strong> v0.2.7</p>
+            <p>Entwickelt für Home Assistant Community</p>
+            <p style="margin-top: 20px;">
+                <a href="https://github.com/yourusername/entity_lock_manager" class="btn">GitHub Repository</a>
+                <a href="https://github.com/yourusername/entity_lock_manager/issues" class="btn btn-success" style="margin-left: 10px;">Issue melden</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

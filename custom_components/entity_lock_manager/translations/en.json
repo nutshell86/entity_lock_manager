@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Entity Lock Manager Setup",
+        "description": "{info}",
+        "data": {
+          "master_pin": "Master PIN Code (min 4 digits)",
+          "locked_entities": "Entities to Protect"
+        }
+      }
+    },
+    "error": {
+      "pin_too_short": "PIN must be at least 4 digits",
+      "pin_not_numeric": "PIN must contain only numbers",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Entity Lock Manager is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entity Lock Manager",
+        "menu_options": {
+          "manage_entities": "Manage Protected Entities",
+          "change_pin": "Change Master PIN"
+        }
+      },
+      "manage_entities": {
+        "title": "Manage Protected Entities",
+        "description": "{info}",
+        "data": {
+          "locked_entities": "Protected Entities"
+        }
+      },
+      "change_pin": {
+        "title": "Change Master PIN",
+        "description": "{info}",
+        "data": {
+          "master_pin": "New Master PIN"
+        }
+      }
+    },
+    "error": {
+      "pin_too_short": "PIN must be at least 4 digits",
+      "pin_not_numeric": "PIN must contain only numbers"
+    }
+  },
+  "services": {
+    "lock_entity": {
+      "name": "Lock Entity",
+      "description": "Lock an entity with a PIN code",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The entity to lock"
+        },
+        "pin_code": {
+          "name": "PIN Code",
+          "description": "PIN code to use for locking"
+        },
+        "locked_by": {
+          "name": "Locked By",
+          "description": "User or system that locked the entity"
+        }
+      }
+    },
+    "unlock_entity": {
+      "name": "Unlock Entity",
+      "description": "Unlock an entity with the correct PIN code",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The entity to unlock"
+        },
+        "pin_code": {
+          "name": "PIN Code",
+          "description": "PIN code to unlock the entity"
+        }
+      }
+    },
+    "check_lock": {
+      "name": "Check Lock Status",
+      "description": "Check if an entity is locked",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The entity to check"
+        }
+      }
+    }
+  }
+}

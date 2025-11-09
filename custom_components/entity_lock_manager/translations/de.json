@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Entity Lock Manager Einrichtung",
+        "description": "{info}",
+        "data": {
+          "master_pin": "Master-PIN-Code (mind. 4 Ziffern)",
+          "locked_entities": "Zu schützende Entitäten"
+        }
+      }
+    },
+    "error": {
+      "pin_too_short": "PIN muss mindestens 4 Ziffern haben",
+      "pin_not_numeric": "PIN darf nur Zahlen enthalten",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Entity Lock Manager ist bereits konfiguriert"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entity Lock Manager",
+        "menu_options": {
+          "manage_entities": "Geschützte Entitäten verwalten",
+          "change_pin": "Master-PIN ändern"
+        }
+      },
+      "manage_entities": {
+        "title": "Geschützte Entitäten verwalten",
+        "description": "{info}",
+        "data": {
+          "locked_entities": "Geschützte Entitäten"
+        }
+      },
+      "change_pin": {
+        "title": "Master-PIN ändern",
+        "description": "{info}",
+        "data": {
+          "master_pin": "Neuer Master-PIN"
+        }
+      }
+    },
+    "error": {
+      "pin_too_short": "PIN muss mindestens 4 Ziffern haben",
+      "pin_not_numeric": "PIN darf nur Zahlen enthalten"
+    }
+  },
+  "services": {
+    "lock_entity": {
+      "name": "Entität sperren",
+      "description": "Sperre eine Entität mit einem PIN-Code",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "Die zu sperrende Entität"
+        },
+        "pin_code": {
+          "name": "PIN-Code",
+          "description": "PIN-Code zum Sperren"
+        },
+        "locked_by": {
+          "name": "Gesperrt von",
+          "description": "Benutzer oder System, das die Entität gesperrt hat"
+        }
+      }
+    },
+    "unlock_entity": {
+      "name": "Entität entsperren",
+      "description": "Entsperre eine Entität mit dem richtigen PIN-Code",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "Die zu entsperrende Entität"
+        },
+        "pin_code": {
+          "name": "PIN-Code",
+          "description": "PIN-Code zum Entsperren"
+        }
+      }
+    },
+    "check_lock": {
+      "name": "Sperrstatus prüfen",
+      "description": "Überprüfe ob eine Entität gesperrt ist",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "Die zu überprüfende Entität"
+        }
+      }
+    }
+  }
+}

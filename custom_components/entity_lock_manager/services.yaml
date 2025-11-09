@@ -1,0 +1,76 @@
+lock_entity:
+  name: Lock Entity
+  description: Lock an entity with a PIN code. The entity will require PIN verification for all state-changing operations.
+  target:
+    entity:
+      domain:
+        - light
+        - switch
+        - cover
+        - climate
+        - fan
+        - lock
+        - media_player
+  fields:
+    pin_code:
+      name: PIN Code
+      description: PIN code to use for locking (will be hashed and stored securely)
+      required: true
+      example: "1234"
+      selector:
+        text:
+          type: password
+    locked_by:
+      name: Locked By
+      description: User or system that locked the entity
+      required: false
+      default: "user"
+      example: "admin"
+      selector:
+        text:
+
+unlock_entity:
+  name: Unlock Entity
+  description: Unlock an entity with the correct PIN code. Removes the active lock.
+  target:
+    entity:
+      domain:
+        - light
+        - switch
+        - cover
+        - climate
+        - fan
+        - lock
+        - media_player
+  fields:
+    pin_code:
+      name: PIN Code
+      description: PIN code to unlock the entity
+      required: true
+      example: "1234"
+      selector:
+        text:
+          type: password
+
+verify_pin:
+  name: Verify PIN
+  description: Verify PIN and create a temporary bypass token. This allows controlling the entity for a limited time without re-entering the PIN.
+  target:
+    entity:
+      domain:
+        - light
+        - switch
+        - cover
+        - climate
+        - fan
+        - lock
+        - media_player
+  fields:
+    pin_code:
+      name: PIN Code
+      description: PIN code to verify (entity-specific PIN or master PIN)
+      required: true
+      example: "1234"
+      selector:
+        text:
+          type: password
